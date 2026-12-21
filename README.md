@@ -2,6 +2,8 @@
 
 > **Also here:** [ramp-saturation/](ramp-saturation/), a latency, throughput and saturation test on Azure after Anton Putra's method: clients added step by step until each database can take no more, graphed live in Grafana. KiviDB 1.1.2 against Dragonfly 2.0.2, Redis 8.10.2 and a 4-node Redis Cluster.
 
+> **Bare-metal captures:** [results/2026-12-15-c7gn.metal-1.3.0/](results/2026-12-15-c7gn.metal-1.3.0/REPORT.md) is KiviDB 1.3.0 against 1.2.2 on two AWS c7gn.metal machines (`user_data/server.sh` installs 1.3.0); [results/2026-11-04-c7gn.metal-1.2.0/](results/2026-11-04-c7gn.metal-1.2.0/REPORT.md) is 1.2.0 against Garnet, Dragonfly and Redis on the same machine type. The results below are earlier captures (the first table is KiviDB v1.0.5) and are not re-measured.
+
 This runbook aligns **instance types and topology** with the public **Dragonfly c7gn** numbers: Dragonfly on **c7gn.12xlarge** (48 vCPU) and **memtier_benchmark** on a separate **c7gn.16xlarge** in the **same Availability Zone**. Infrastructure is provisioned with the Terraform in this repository; the engines are started and the runs made with the scripts under `scripts/`.
 
 ## Results: KiviDB v1.0.5 vs Dragonfly v1.37.0 vs Redis 8.6
@@ -121,7 +123,7 @@ of each.
 
 | Engine | Version | Source |
 |---|---|---|
-| KiviDB | v1.0.5, default build | `releases.kividb.io` |
+| KiviDB | v1.3.0, default build | `releases.kividb.io` |
 | Dragonfly | v1.37.0 | its GitHub release |
 | Redis | the newest in Redis's apt repository, or the one pinned in `server.sh` | `packages.redis.io` |
 

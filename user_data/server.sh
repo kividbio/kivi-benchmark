@@ -8,7 +8,7 @@ export DEBIAN_FRONTEND=noninteractive
 exec > >(tee /var/log/user-data-server.log) 2>&1
 
 # ── Pinned versions: change these, and the README, together ─────────────────
-KIVIDB_VERSION="v1.2.0"
+KIVIDB_VERSION="v1.3.0"
 DRAGONFLY_VERSION="v2.0.2"
 # Redis comes from Redis's own apt repository (Ubuntu's is years older). Set
 # REDIS_APT_VERSION to an exact version string from `apt-cache policy redis`
